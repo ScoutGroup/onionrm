@@ -1,7 +1,7 @@
 {
 	"name": "onionrm",
 	"description": "Onion Relational Mapping",
-	"version": "1.7.0",
+	"version": "1.8.0",
 	"license": "MIT",
 	"homepage": "https://github.com/ScoutGroup/onionrm",
 	"repository": "https://github.com/ScoutGroup/onionrm.git",
@@ -55,7 +55,7 @@
 		"test:prepare-db": "bash scripts/prepare-test-db.sh"
 	},
 	"engines": {
-		"node": "*"
+		"node": ">=20"
 	},
 	"analyse": false,
 	"dependencies": {
