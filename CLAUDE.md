@@ -27,7 +27,7 @@ Tests require a `test/config.js` file. Either copy `test/config.example.js` and 
 docker-compose -f test-docker-compose.yml up -d   # Postgres 16 + PLV8 on port 7101
 npm run test:prepare-db                           # creates DB/user, writes test/config.js
 ```
-Run a single file: `ORM_PROTOCOL=postgres node_modules/.bin/mocha test/integration/<file>.js`. There is no lint or build step.
+Run a single file: `ORM_PROTOCOL=postgres node node_modules/mocha/bin/_mocha test/integration/<file>.js` (`node_modules/.bin/mocha` prints nothing under Git Bash on Windows). There is no lint or build step.
 
 ## Architecture Overview
 
@@ -144,7 +144,7 @@ Models can define a `partition` function to route records to partition tables. T
 
 ## Batch Insert
 
-`Model.createBatch(dataArray, [options], callback)` (lib/Model.js) does bulk inserts via multi-row `INSERT` (`setBatch()` in lib/sql/Insert.js, `batchInsert()` in lib/Drivers/DML/postgres.js). Records are split into batches of `options.batchSize` (default 500). `Model.create()` is intentionally untouched. Spec: `specs/01-onionrm-batch-insert-optimization.md`; usage: `examples/batch-insert-example.js`.
+`Model.createBatch(dataArray, [options], callback)` (lib/Model.js) does bulk inserts via multi-row `INSERT` (`setBatch()` in lib/sql/Insert.js, `batchInsert()` in lib/Drivers/DML/postgres.js). Records are split into batches of `options.batchSize` (default 500). `Model.create()` is intentionally untouched. Pass `{ driverOptions: { returning: false } }` to leave `RETURNING *` out of the batch `INSERT`; the result is then an empty array (default keeps `RETURNING *` and returns the ids). Spec: `specs/01-onionrm-batch-insert-optimization.md`; usage: `examples/batch-insert-example.js`.
 
 ## Testing
 
