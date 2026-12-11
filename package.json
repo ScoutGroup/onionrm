@@ -1,7 +1,7 @@
 {
 	"name": "onionrm",
 	"description": "Onion Relational Mapping",
-	"version": "1.8.0",
+	"version": "1.8.1",
 	"license": "MIT",
 	"homepage": "https://github.com/ScoutGroup/onionrm",
 	"repository": "https://github.com/ScoutGroup/onionrm.git",

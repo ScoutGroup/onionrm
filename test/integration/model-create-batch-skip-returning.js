@@ -2,7 +2,7 @@ var should   = require('should');
 var helper   = require('../support/spec_helper');
 var ORM      = require('../../');
 
-describe("Model.createBatch() skipReturning", function() {
+describe("Model.createBatch() returning option", function() {
 	var db = null;
 	var Person = null;
 	var driver = null;
@@ -71,9 +71,10 @@ describe("Model.createBatch() skipReturning", function() {
 		});
 	});
 
-	describe("with driverOptions.skipReturning: true", function () {
+	describe("with driverOptions.returning: false", function () {
+		// Existing callers (the imports, Monthly Volumes) already send returning: false.
 		it("should leave RETURNING * out of every INSERT and still insert every record", function (done) {
-			Person.createBatch(data(5), { batchSize: 2, driverOptions: { skipReturning: true } }, function (err, results) {
+			Person.createBatch(data(5), { batchSize: 2, driverOptions: { returning: false } }, function (err, results) {
 				should.equal(err, null);
 				results.should.have.property("length", 0);
 
@@ -92,7 +93,7 @@ describe("Model.createBatch() skipReturning", function() {
 		});
 
 		it("should still report the error of the database", function (done) {
-			Person.createBatch([{ name: "John", age: "not a number" }], { driverOptions: { skipReturning: true } }, function (err) {
+			Person.createBatch([{ name: "John", age: "not a number" }], { driverOptions: { returning: false } }, function (err) {
 				should.exist(err);
 
 				return done();
@@ -100,23 +101,9 @@ describe("Model.createBatch() skipReturning", function() {
 		});
 	});
 
-	describe("with driverOptions.skipReturning: false", function () {
-		it("should keep RETURNING *", function (done) {
-			Person.createBatch(data(2), { driverOptions: { skipReturning: false } }, function (err, results) {
-				should.equal(err, null);
-				results.should.have.property("length", 2);
-				inserts()[0].should.match(/ RETURNING \*$/);
-
-				return done();
-			});
-		});
-	});
-
-	describe("with driverOptions.returning: false only", function () {
-		// returning: false is passed by existing callers but is not honored yet; a future story makes it behave like
-		// skipReturning. When that happens this test changes to expect no RETURNING.
-		it("should keep RETURNING * for now", function (done) {
-			Person.createBatch(data(2), { driverOptions: { returning: false } }, function (err, results) {
+	describe("with driverOptions.returning: true", function () {
+		it("should keep RETURNING * and return the ids", function (done) {
+			Person.createBatch(data(2), { driverOptions: { returning: true } }, function (err, results) {
 				should.equal(err, null);
 				results.should.have.property("length", 2);
 				inserts()[0].should.match(/ RETURNING \*$/);
