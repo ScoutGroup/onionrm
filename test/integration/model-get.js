@@ -68,7 +68,7 @@ describe("Model.get()", function() {
 			db.driver.execQuery(sql, [Person.table], function (err, data) {
 				should.not.exist(err);
 
-				var names = _.pluck(data, protocol == 'sqlite' ? 'name' : 'column_name')
+				var names = _.map(data, protocol == 'sqlite' ? 'name' : 'column_name')
 
 				should.equal(typeof Person.properties.name, 'object');
 				should.notEqual(names.indexOf('fullname'), -1);
