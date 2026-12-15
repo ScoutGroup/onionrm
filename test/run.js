@@ -1,9 +1,10 @@
 var Mocha    = require("mocha");
-var glob     = require("glob");
+var globSync = require("glob").globSync;
 var path     = require("path");
 var common   = require("./common");
 var logging  = require("./logging");
-var location = path.normalize(path.join(__dirname, "integration", "**", "*.js"));
+// glob 9+ treats backslashes as escapes, so the pattern must use forward slashes
+var location = path.join(__dirname, "integration", "**", "*.js").split(path.sep).join("/");
 var mocha    = new Mocha({
 	reporter: "progress"
 });
@@ -20,7 +21,14 @@ switch (common.hasConfig(common.protocol())) {
 runTests();
 
 function runTests() {
-	glob.sync(location).forEach(function (file) {
+	var files = globSync(location).sort();
+
+	if (files.length === 0) {
+		logging.error("No test files found matching **%s**", location);
+		process.exit(1);
+	}
+
+	files.forEach(function (file) {
 		if (!shouldRunTest(file)) return;
 		mocha.addFile(file);
 	});

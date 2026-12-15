@@ -64,10 +64,10 @@
 		"pg": "^8.11.3"
 	},
 	"devDependencies": {
-		"async": "*",
+		"async": "^3.2.4",
 		"cross-env": "^10.1.0",
-		"glob": "3.2.8",
-		"mocha": "1.13.0",
+		"glob": "^14.0.6",
+		"mocha": "11.0.1",
 		"should": "1.2.2"
 	}
 }
